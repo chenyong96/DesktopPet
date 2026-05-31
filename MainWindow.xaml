@@ -1,0 +1,98 @@
+<Window x:Class="DesktopPet.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        Width="200"
+        Height="200">
+
+    <Grid MouseLeftButtonDown="Grid_MouseLeftButtonDown"
+          MouseRightButtonDown="Grid_MouseRightButtonDown"
+          PreviewMouseDown="Grid_PreviewMouseDown"
+          Background="Transparent">
+
+        <!-- 宠物显示（带复合变换：缩放 + 旋转 + 倾斜） -->
+        <TextBlock x:Name="PetEmoji"
+                   Text="🐱"
+                   FontSize="80"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   RenderTransformOrigin="0.5,0.5"
+                   IsHitTestVisible="False">
+            <TextBlock.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform x:Name="ScaleXform" ScaleX="1" ScaleY="1"/>
+                    <RotateTransform x:Name="RotateXform" Angle="0"/>
+                    <SkewTransform x:Name="SkewXform" AngleX="0" AngleY="0"/>
+                </TransformGroup>
+            </TextBlock.RenderTransform>
+        </TextBlock>
+
+        <Image x:Name="PetImage"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               Stretch="Uniform"
+               Width="180"
+               Height="180"
+               Visibility="Collapsed"
+               IsHitTestVisible="False"
+               RenderTransformOrigin="0.5,0.5">
+            <Image.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform x:Name="ImgScaleXform" ScaleX="1" ScaleY="1"/>
+                    <RotateTransform x:Name="ImgRotateXform" Angle="0"/>
+                </TransformGroup>
+            </Image.RenderTransform>
+        </Image>
+
+        <!-- 形象选择面板 -->
+        <Popup x:Name="PetSelectPopup"
+               AllowsTransparency="True"
+               PopupAnimation="Fade"
+               StaysOpen="False"
+               Closed="Popup_Closed">
+            <Border Background="#F0F0F0"
+                    BorderBrush="#CCC"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="10">
+                <StackPanel>
+                    <TextBlock Text="选择形象" FontWeight="Bold" FontSize="13"
+                               Margin="0,0,0,8" HorizontalAlignment="Center"/>
+                    <ItemsControl x:Name="EmojiGrid" Margin="0,0,0,8">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel MaxWidth="380"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                    <Separator/>
+                    <Button Content="📁 自定义图片..."
+                            Height="30" Margin="0,6,0,0"
+                            Click="PickCustomImageBtn_Click"/>
+                </StackPanel>
+            </Border>
+        </Popup>
+
+        <!-- 右键菜单 -->
+        <Grid.ContextMenu>
+            <ContextMenu x:Name="PetContextMenu" StaysOpen="True"
+                         Opened="ContextMenu_Opened" Closed="ContextMenu_Closed">
+                <MenuItem Header="🔄 更换形象" Click="ChangePet_Click"/>
+                <MenuItem x:Name="ModelSubMenu" Header="🤖 切换模型"/>
+                <MenuItem Header="🔑 API 设置" Click="ChangeAgent_Click"/>
+                <MenuItem x:Name="InteractionMenu" Header="🎮 交互设置"/>
+                <MenuItem Header="👁 隐藏宠物" Click="HidePet_Click"/>
+                <Separator/>
+                <MenuItem Header="ℹ️ 关于" Click="About_Click"/>
+                <MenuItem Header="❓ 帮助" Click="Help_Click"/>
+                <Separator/>
+                <MenuItem Header="🚪 退出程序" Click="Exit_Click"/>
+            </ContextMenu>
+        </Grid.ContextMenu>
+
+    </Grid>
+</Window>

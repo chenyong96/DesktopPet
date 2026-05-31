@@ -1,0 +1,136 @@
+<Window x:Class="DesktopPet.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="⚙️ 设置"
+        Width="500"
+        Height="620"
+        WindowStartupLocation="CenterScreen"
+        Topmost="True"
+        WindowStyle="ToolWindow">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="15">
+
+            <!-- ===== AI 模型配置 ===== -->
+            <TextBlock Text="🔑 AI 模型配置" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+
+            <!-- Provider -->
+            <TextBlock Text="服务提供商:" Margin="0,5,0,3"/>
+            <ComboBox x:Name="ProviderCombo" Height="28" Margin="0,0,0,8"
+                      SelectionChanged="Provider_SelectionChanged">
+                <ComboBoxItem Tag="openai" Content="🔌 OpenAI 兼容（DeepSeek / GPT / 智谱...）"/>
+                <ComboBoxItem Tag="anthropic" Content="🔵 Anthropic Claude API"/>
+                <ComboBoxItem Tag="claude-cli" Content="🖥 Claude Code CLI（本地命令行）"/>
+            </ComboBox>
+
+            <!-- API Key -->
+            <StackPanel x:Name="ApiKeyPanel">
+                <TextBlock Text="API Key:" Margin="0,5,0,3"/>
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="ApiKeyBox" Grid.Column="0" Height="28"/>
+                    <Button Grid.Column="1" Content="👁" Width="28" Height="28" Margin="5,0,0,0"
+                            Click="ToggleApiKeyVisibility_Click" ToolTip="显示/隐藏 API Key"/>
+                </Grid>
+                <TextBlock Text="获取 DeepSeek Key: https://platform.deepseek.com/api_keys"
+                           Foreground="#4A9EFF" FontSize="10" Margin="0,0,0,10" Cursor="Hand"
+                           MouseLeftButtonDown="OpenDeepSeekUrl" TextDecorations="Underline"/>
+            </StackPanel>
+
+            <!-- Base URL -->
+            <StackPanel x:Name="BaseUrlPanel">
+                <TextBlock Text="接口地址 (Base URL):" Margin="0,5,0,3"/>
+                <ComboBox x:Name="BaseUrlCombo" Height="28" Margin="0,0,0,10" IsEditable="True"/>
+            </StackPanel>
+
+            <!-- Model -->
+            <StackPanel x:Name="ModelPanel">
+                <TextBlock Text="模型名称 (Model):" Margin="0,5,0,3"/>
+                <ComboBox x:Name="ModelCombo" Height="28" Margin="0,0,0,10" IsEditable="True"/>
+            </StackPanel>
+
+            <!-- System Prompt -->
+            <TextBlock Text="宠物个性 (System Prompt):" Margin="0,5,0,3"/>
+            <TextBox x:Name="SystemPromptBox" Height="60" Margin="0,0,0,10"
+                     TextWrapping="Wrap" AcceptsReturn="True"
+                     ToolTip="自定义宠物的说话风格和性格"/>
+
+            <!-- claude-cli 提示 -->
+            <TextBlock x:Name="CliHint" Text="使用本地 Claude Code CLI，无需 API Key"
+                       Foreground="Gray" FontSize="11" Margin="0,0,0,10" Visibility="Collapsed"
+                       TextWrapping="Wrap"/>
+
+            <!-- 保存按钮 -->
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="StatusLabel" Grid.Column="0" Text=""
+                           VerticalAlignment="Center" FontSize="11"/>
+                <Button Grid.Column="1" Content="🔍 测试" Width="70" Height="28"
+                        Click="TestConnection_Click" Margin="0,0,5,0"/>
+                <Button Grid.Column="2" Content="💾 保存" Width="90" Height="28"
+                        Background="#4A9EFF" Foreground="White" BorderThickness="0"
+                        FontWeight="Bold" Click="SaveAI_Click"/>
+            </Grid>
+
+            <Separator Margin="0,5"/>
+
+            <!-- ===== 应用设置 ===== -->
+            <TextBlock Text="⚡ 应用设置" FontSize="15" FontWeight="Bold" Margin="0,10,0,8"/>
+
+            <CheckBox x:Name="AutoStartCheck" Content="开机自动启动" Margin="0,0,0,6"
+                      ToolTip="将程序添加到 Windows 启动项"/>
+            <CheckBox x:Name="RandomMoveCheck" Content="宠物随机移动（更有生命力）" Margin="0,0,0,6"/>
+            <TextBlock Text="移动间隔:" Margin="0,2,0,2"/>
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="MoveIntervalBox" Grid.Column="0" Width="50" Height="28"
+                         Text="10" TextAlignment="Center"/>
+                <TextBlock Grid.Column="1" Text=" 秒" VerticalAlignment="Center" FontSize="12"/>
+            </Grid>
+
+            <Button Content="💾 保存应用设置" Height="32" Click="SaveAppSettings_Click" Margin="0,0,0,10"/>
+
+            <Separator Margin="0,5"/>
+
+            <!-- ===== 宠物外观 ===== -->
+            <TextBlock Text="🎨 宠物外观" FontSize="15" FontWeight="Bold" Margin="0,10,0,8"/>
+
+            <TextBlock Text="选择表情:" Margin="0,4,0,4"/>
+            <ItemsControl x:Name="EmojiList" Margin="0,0,0,10">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+
+            <TextBlock Text="或使用自定义图片:" Margin="0,4,0,4"/>
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="ImagePathBox" Grid.Column="0" Height="28" IsReadOnly="True"
+                         VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Content="📁 浏览" Width="60" Height="28" Margin="5,0,0,0"
+                        Click="BrowseImage_Click"/>
+            </Grid>
+
+            <Button Content="✅ 应用外观" Height="32" Click="ApplyAppearance_Click"/>
+
+            <TextBlock Text="提示: 也可右键宠物 →「更换形象」快速切换"
+                       Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>

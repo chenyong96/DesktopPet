@@ -1,0 +1,37 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+Debug/
+Release/
+*.lock.json
+*.nuget.*
+
+## 发布输出
+publish/
+publish-self/
+publish-fd/
+publish-trimmed/
+
+## VS Code
+.vscode/
+*.code-workspace
+
+## Rider
+.idea/
+*.sln.iml
+
+## 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
+
+## 临时文件
+*.tmp
+*.temp
+~$*
+*.log
